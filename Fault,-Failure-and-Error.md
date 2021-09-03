@@ -8,4 +8,8 @@ For those who don't have experience working on backend web services, you might w
 
 ### Why 3 different metrics?
 
+It's definitely possible to only have one metric to reflect all the failed requests your application have encountered. However, that metric maybe not super useful due to 1 reason: user error is mixed together with system fault. You might ask why this is bad and why do we want to split these 2 cases. The reason why we want to distinguish between user errors and system internal faults is not because they are interesting to look at, it is because they points to totally different directions of investigation if we want to reduce the amount of issues the application have. 
+
+To illustrate the above statement with an example, let's consider the following case: say you have an application that enables customers to store files and retrieve it later(imagine google drive, dropbox, etc.). A typical user error in this scenario will be a customer asking to retrieve a file which doesn't exist in the backend storage. For example, a customer previously stores 3 files("FileA", "FileB" and "FileC"). However, when retrieving file, the customer is asking for "FileD". In this case, although the application can't serve the request to retrieve "FileD", it is not the application's problem. Instead, it is the user's problem to put in a invalid file name and ask the application to retrieve it. On the other hand, a typical internal fault in the system could be database read failure. When the backend data storage of the application is not responsive, the application will not be able to serve customer requests even if the requests are perfectly valid. 
+
 ### Now I have the metrics, how can I use them?
