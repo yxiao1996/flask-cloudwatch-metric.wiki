@@ -1,0 +1,2 @@
+Among the metrics decorators in this extension, there's one decorator called `fault_failure_error`. This decorator helps your application to emit metrics when it encounters issues. For those who don't have experience working on backend web services, you might wonder why do we need to emit 3 different metrics just to track how many requests were failed. This wiki will try to answer this question and give some guidance on how these metrics can help you better monitor and improve you application.
+
