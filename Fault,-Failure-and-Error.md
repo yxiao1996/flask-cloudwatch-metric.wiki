@@ -14,5 +14,8 @@ To illustrate the above statement with an example, let's consider the following 
 
 Here comes the important part: the way you handle user error should be different from the way you handle internal system faults. Continue with the above example, if you see a bunch of user errors caused by some customers putting in invalid file name in your application, you may not need to worry a lot, or at least it's not an emergency. Probably your UI is not very intuitive which cause the user to put in invalid input, but those are the kind of problems that we gradually improve in the future. However, if we see a bunch of system faults coming up, it could be an emergency, depending on how big the spike is. Potentially the database is running hot or even throttling your request, or you have a bug in one of your dependency libraries. For these issues, we usually need to react immediately to resolve the problem.
 
+Now we've answer the question on why do we need to distinguish between fault and error, the next question is: what is failure and why do we need to know it?
+
+
 
 ### Now I have the metrics, how can I use them?
